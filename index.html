@@ -1,86 +1,220 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>SkyTech Portal</title>
-  <link rel="icon" href="assets/badge.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Instructor Portal | Sky Tech Academy</title>
+<style>
+:root { --navy:#0B1F3A; --blue:#1E6FD9; --line:#D5DCE6; --label:#E8EDF4; --ink:#14202E; --grey:#5B6675; --amber:#FFF4D6; --amberbar:#E0A100; --bg:#F4F6F9; }
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.4; }
+a { color:var(--blue); }
+.top { background:#fff; border-bottom:3px solid var(--blue); }
+.wrap { max-width:1040px; margin:0 auto; padding:0 16px; }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:10px; }
+.top img { height:52px; width:auto; display:block; }
+.top h1 { margin:0; font-size:20px; color:var(--navy); text-align:right; }
+.top .sub { color:var(--grey); font-size:13px; text-align:right; }
+.btn { appearance:none; border:1px solid var(--navy); background:var(--navy); color:#fff; font:inherit; font-weight:bold; padding:9px 16px; border-radius:6px; cursor:pointer; text-decoration:none; display:inline-block; }
+.btn.ghost { background:#fff; color:var(--navy); }
+.btn.small { padding:6px 12px; font-size:13px; }
+.gate { max-width:420px; margin:48px auto; background:#fff; border:1px solid var(--line); border-radius:10px; padding:28px; }
+.gate h2 { margin:0 0 6px; color:var(--navy); font-size:20px; }
+.gate p { margin:0 0 16px; color:var(--grey); }
+.gate input[type=password] { width:100%; font:inherit; padding:11px 12px; border:1px solid var(--line); border-radius:6px; margin-bottom:12px; }
+.gate label { display:flex; gap:8px; align-items:center; color:var(--grey); font-size:14px; margin-bottom:16px; }
+.err { color:#9B1C1C; font-size:14px; margin-top:10px; min-height:18px; }
+.bar { display:flex; gap:10px; align-items:center; margin:20px 0 8px; flex-wrap:wrap; }
+.bar input { flex:1; min-width:200px; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:6px; }
+.who { color:var(--grey); font-size:14px; }
+.cat { background:#fff; border:1px solid var(--line); border-radius:8px; margin:14px 0; overflow:hidden; }
+.cat h3 { margin:0; background:var(--navy); color:#fff; font-size:15px; letter-spacing:.3px; text-transform:uppercase; padding:10px 14px; }
+.cat.office h3 { background:#3B4A5E; }
+.doc { display:flex; align-items:center; gap:12px; padding:10px 14px; border-top:1px solid var(--line); }
+.doc:first-of-type { border-top:0; }
+.doc .info { flex:1; min-width:0; }
+.doc .t { font-weight:bold; }
+.doc .m { color:var(--grey); font-size:13px; }
+.doc .acts { display:flex; gap:6px; flex-shrink:0; }
+.empty { padding:14px; color:var(--grey); }
+.file { position:fixed; left:16px; right:16px; bottom:16px; max-width:560px; margin:0 auto; background:#fff; border:1px solid var(--line); border-left:6px solid var(--blue); border-radius:8px; padding:12px 14px; box-shadow:0 6px 24px rgba(0,0,0,.15); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+.file .n { flex:1; min-width:160px; font-weight:bold; }
+.foot { color:var(--grey); font-size:13px; text-align:center; padding:28px 16px; }
+[hidden] { display:none !important; }
+@media (max-width:600px) {
+  .top h1 { font-size:16px; } .top .sub { display:none; } .top img { height:42px; }
+  .doc { flex-wrap:wrap; } .doc .acts { width:100%; }
+}
+</style>
 </head>
 <body>
+<header class="top"><div class="wrap">
+  <a href="https://www.skytechacademy.org/"><img id="logo" alt="Sky Tech Academy"></a>
+  <div><h1>Instructor Portal</h1><div class="sub">Forms, binders and policies — Sky Tech Academy</div></div>
+</div></header>
 
-  <!-- Passcode gate -->
-  <main id="gate" class="gate">
-    <form id="gate-form" class="gate-card">
-      <img src="assets/badge.png" alt="SkyTech Academy" class="gate-logo">
-      <h1>SkyTech portal</h1>
-      <p>Instructors use the instructor passcode. Office staff use the office passcode to also open SkyTech files.</p>
-      <label for="passcode">Passcode</label>
-      <input id="passcode" type="password" required autofocus autocomplete="current-password">
-      <label class="remember"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
-      <p id="gate-error" class="gate-error" role="alert" hidden>That passcode didn't match. Ask the SkyTech office for the current one.</p>
-      <button type="submit">Open portal</button>
-    </form>
-  </main>
+<main class="wrap">
+  <form class="gate" id="gate" autocomplete="off">
+    <h2>Sign in</h2>
+    <p>Enter the instructor or office passcode.</p>
+    <input type="password" id="pass" placeholder="Passcode" aria-label="Passcode" required>
+    <label><input type="checkbox" id="remember"> Keep me signed in on this device</label>
+    <button class="btn" type="submit" id="go">Open portal</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
 
-  <!-- Portal -->
-  <div id="app" hidden>
-    <header class="topbar">
-      <div class="wrap topbar-inner">
-        <img src="assets/badge.png" alt="SkyTech Academy" class="topbar-logo">
-        <span class="topbar-title" id="role-title">Instructor portal</span>
-        <button id="lock" class="lock" type="button">Lock</button>
-        <button id="menu-open" class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
-      </div>
-    </header>
-
-    <section class="nextclass">
-      <div class="wrap nextclass-inner" id="nextclass"></div>
-    </section>
-
-    <section class="finder" role="search">
-      <div class="wrap">
-        <label for="q" class="finder-label">Search every binder, form and lesson plan</label>
-        <form id="finder-form" class="finder-row" autocomplete="off">
-          <input id="q" type="search" enterkeyhint="search" placeholder="Try: anchor, Z-rig, edge protection">
-          <button id="q-go" type="submit" class="finder-go">Search</button>
-          <button id="q-clear" type="button" class="finder-clear" hidden>Clear</button>
-        </form>
-      </div>
-    </section>
-
-    <div class="wrap shell">
-      <main id="view" class="view" aria-live="polite"></main>
-
-      <div id="scrim" class="scrim" hidden></div>
-      <nav id="nav" class="nav" aria-label="Portal sections">
-        <div class="nav-head">
-          <span>Sections</span>
-          <button id="menu-close" class="menu-close" type="button">Close</button>
-        </div>
-        <div id="nav-groups"></div>
-      </nav>
+  <section id="app" hidden>
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search documents (e.g. rescue, waiver, POL-004)" aria-label="Search documents">
+      <span class="who" id="who"></span>
+      <button class="btn ghost small" id="out" type="button">Sign out</button>
     </div>
+    <div id="list"></div>
+  </section>
+</main>
 
-    <footer class="foot wrap">
-      <span>SkyTech Academy, 20140 Holzwarth Rd, Unit 414, Spring, TX 77388</span>
-      <a href="mailto:info@skytechacademy.org">info@skytechacademy.org</a>
-    </footer>
-  </div>
+<div class="file" id="file" hidden>
+  <span class="n" id="fname"></span>
+  <a class="btn small" id="fopen" target="_blank" rel="noopener">Open</a>
+  <a class="btn ghost small" id="fdl">Download</a>
+  <button class="btn ghost small" id="fx" type="button">Close</button>
+</div>
 
-  <div id="toast" class="toast" role="status" hidden></div>
-  <div id="filebar" class="filebar" role="dialog" aria-label="File ready" hidden>
-    <span class="filebar-label">Ready: <strong id="filebar-name"></strong></span>
-    <span class="filebar-actions">
-      <a id="filebar-open" class="filebar-btn primary-btn" href="#" target="_blank" rel="noopener">Open</a>
-      <a id="filebar-download" class="filebar-btn" href="#">Download</a>
-      <button id="filebar-close" class="filebar-btn" type="button">Close</button>
-    </span>
-  </div>
-  <script src="app.js?v=4"></script>
+<div class="foot">Sky Tech Academy · 20140 Holzwarth Rd, Unit 414, Spring, TX 77388 · <a href="mailto:info@skytechacademy.org">info@skytechacademy.org</a><br>Documents are encrypted and open only with a valid passcode.</div>
+
+<script>
+// Encrypted documents live in the public GitHub repo; only a passcode can unlock them.
+const REPO = "https://raw.githubusercontent.com/sodikovaki/skytech-instructor-portal/portal-v2/";
+const BASE = location.hostname.endsWith("github.io") ? "" : REPO;
+const STORE = "sta-portal-keys";
+const $ = (s) => document.querySelector(s);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const b64e = (u) => btoa(String.fromCharCode(...u));
+let keys = {}, role = null, cats = [];
+
+$("#logo").src = BASE + "assets/skytech-logo.png";
+
+async function bytes(path) {
+  const r = await fetch(BASE + path, { cache: "no-store" });
+  if (!r.ok) throw new Error("Couldn't load " + path + " (" + r.status + ")");
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function aes(raw) { return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+async function decrypt(key, data) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12)));
+}
+
+async function unlock(pass) {
+  const lock = JSON.parse(new TextDecoder().decode(await bytes("data/lock.json")));
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.trim()), "PBKDF2", false, ["deriveKey"]);
+  const kek = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(lock.salt), iterations: lock.iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  for (const r of ["office", "instructors"]) {
+    try {
+      const raw = {};
+      for (const [k, w] of Object.entries(lock.roles[r])) raw[k] = b64e(await decrypt(kek, b64(w)));
+      return { role: r, raw };
+    } catch (e) { /* not this role */ }
+  }
+  return null;
+}
+
+async function start(sess) {
+  role = sess.role; keys = {};
+  for (const [k, v] of Object.entries(sess.raw)) keys[k] = await aes(b64(v));
+  cats = [];
+  for (const name of ["instructors", "office"]) {
+    if (!keys[name]) continue;
+    const bundle = JSON.parse(new TextDecoder().decode(await decrypt(keys[name], await bytes("data/" + name + ".bin"))));
+    for (const c of bundle.categories) cats.push({ ...c, key: name });
+  }
+  $("#gate").hidden = true; $("#app").hidden = false;
+  $("#who").textContent = role === "office" ? "Signed in: office" : "Signed in: instructor";
+  render();
+}
+
+function esc(s) { return String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase();
+  let html = "";
+  cats.forEach((c, ci) => {
+    const docs = c.docs.map((d, di) => ({ d, di })).filter(({ d }) =>
+      !q || [d.title, d.id, d.note, c.label].join(" ").toLowerCase().includes(q));
+    if (q && !docs.length) return;
+    html += `<div class="cat ${c.key === "office" ? "office" : ""}"><h3>${esc(c.label)}</h3>`;
+    if (!docs.length) html += `<div class="empty">Nothing here yet.</div>`;
+    for (const { d, di } of docs) {
+      const meta = [d.id, d.rev ? "Rev " + d.rev : ""].filter(Boolean).join(" · ");
+      html += `<div class="doc"><div class="info"><div class="t">${esc(d.title)}</div>` +
+        `<div class="m">${esc([meta, d.note].filter(Boolean).join(" — "))}</div></div><div class="acts">` +
+        `<button class="btn small" data-c="${ci}" data-d="${di}">Open</button>` +
+        (d.alt ? `<button class="btn ghost small" data-c="${ci}" data-d="${di}" data-alt="1">${esc(d.alt.label || "Download")}</button>` : "") +
+        `</div></div>`;
+    }
+    html += `</div>`;
+  });
+  $("#list").innerHTML = html || `<div class="cat"><div class="empty">No documents match “${esc(q)}”.</div></div>`;
+}
+
+const TOUCH = matchMedia("(pointer: coarse)").matches;
+let lastUrl = null;
+$("#list").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-c]");
+  if (!b) return;
+  const c = cats[+b.dataset.c], d = c.docs[+b.dataset.d];
+  const v = b.dataset.alt ? d.alt : d.vault;
+  const viewable = !b.dataset.alt && /pdf|image/.test(v.mime);
+  const win = viewable && !TOUCH ? window.open("", "_blank") : null;
+  const label = b.textContent; b.textContent = "Opening…"; b.disabled = true;
+  try {
+    const plain = await decrypt(keys[c.key], await bytes("vault/" + v.id + ".bin"));
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(new Blob([plain], { type: v.mime }));
+    if (win) { win.location.href = lastUrl; }
+    else {
+      $("#fname").textContent = v.name;
+      $("#fopen").href = lastUrl; $("#fopen").hidden = !viewable;
+      $("#fdl").href = lastUrl; $("#fdl").download = v.name;
+      $("#file").hidden = false;
+      if (!viewable && !TOUCH) $("#fdl").click();
+    }
+  } catch (err) {
+    if (win) win.close();
+    alert("Couldn't open this file. Check your connection and try again.");
+  } finally { b.textContent = label; b.disabled = false; }
+});
+$("#fx").onclick = () => { $("#file").hidden = true; };
+$("#q").addEventListener("input", render);
+
+$("#gate").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#err").textContent = ""; $("#go").disabled = true; $("#go").textContent = "Checking…";
+  try {
+    const sess = await unlock($("#pass").value);
+    if (!sess) { $("#err").textContent = "That passcode didn't work. Check it and try again."; return; }
+    const val = JSON.stringify(sess);
+    try { sessionStorage.setItem(STORE, val); } catch (x) {}
+    try { $("#remember").checked ? localStorage.setItem(STORE, val) : localStorage.removeItem(STORE); } catch (x) {}
+    await start(sess);
+  } catch (err) {
+    $("#err").textContent = "Couldn't reach the document store. Check your connection and try again.";
+  } finally { $("#go").disabled = false; $("#go").textContent = "Open portal"; }
+});
+
+$("#out").onclick = () => {
+  try { sessionStorage.removeItem(STORE); localStorage.removeItem(STORE); } catch (x) {}
+  location.reload();
+};
+
+(async () => {
+  let saved = null;
+  for (const s of [() => sessionStorage, () => localStorage]) {
+    try { const v = s().getItem(STORE); if (v) { saved = JSON.parse(v); break; } } catch (x) {}
+  }
+  if (saved) { try { await start(saved); } catch (x) { $("#gate").hidden = false; } }
+})();
+</script>
 </body>
 </html>

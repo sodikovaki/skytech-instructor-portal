@@ -1,9 +1,7 @@
-# SkyTech Academy portal
+# Sky Tech Academy — Instructor Portal
 
-The private portal for SkyTech Academy instructors and office staff.
+Simple passcode portal for instructors and the office. Live at https://www.skytechacademy.org/instructors/
 
-Everything in this repository except the page code is encrypted (AES-256-GCM). The files in
-`vault/` and `data/` can only be read in the portal after entering a SkyTech passcode.
-
-To view the portal, open https://sodikovaki.github.io/skytech-instructor-portal/ and enter your passcode.
-For access, contact info@skytechacademy.org.
+- `index.html` — the whole portal (sign-in, documents by category, search).
+- `data/lock.json` — passcode lock (PBKDF2 + AES-GCM). `data/instructors.bin`, `data/office.bin` — encrypted document lists.
+- `vault/*.bin` — encrypted documents. Nothing here is readable without a passcode.
